@@ -1,0 +1,270 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: content-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    background: url('images/background.jpg') no-repeat center center;
+    background-size: cover;
+    overflow: hidden;
+}
+
+/*header*/
+header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    top: 0;
+    left: 0;
+    background-color: transparent;
+    width: 100%;
+    padding: 25px 40px;
+    z-index: 100;
+}
+
+nav a {
+    margin-right: 30px;
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    position: relative;
+}
+
+nav a::after {
+    content: " ";
+    position: absolute;
+    left: 0;
+    border-radius: 10px;
+    background-color: white;
+    width: 100%;
+    height: 3px;
+    bottom: -6px;
+    transform: translateY(10px);
+    transition: 0.5s;
+    opacity: 0;
+}
+
+nav a:hover::after {
+    transform: translateY(0px);
+    opacity: 1;
+}
+
+.search {
+    border-radius: 15px;
+    height: 25px;
+    width: 250px;
+    background-color: transparent;
+    display: flex;
+    color: white;
+    align-items: center;
+    border: 2px solid white;
+    padding: 15px;
+}
+
+.search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: white;
+}
+
+.search input::placeholder {
+    color: #e2e2e2;
+}
+
+.search button {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    height: 20px;
+    width: 70px;
+}
+
+.search button i {
+    font-size: 22px;
+    color: #e2e2e2;
+}
+
+.page-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 70px auto;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    max-height: 500px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.left {
+    flex: 1;
+    padding: 30px;
+    animation: fadeInOpacity 5s ease-in-out;
+}
+
+@keyframes fadeInOpacity {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.left img {
+    height: 50%;
+    width: 50%;
+}
+
+.left h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.left p {
+    font-size: 14px;
+    color: #e0d2f9;
+}
+
+.right {
+    flex: 1;
+    padding: 30px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 20px;
+    width: 90%;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.tabs button.active {
+    border-bottom: 2px solid #fff;
+}
+
+.form {
+    display: none;
+    max-height: 250px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.form.active {
+    display: block;
+}
+
+.form.active i {
+    position: absolute;
+    right: 120px;
+    transform: translateY(130%);
+    font-size: 16px;
+    color: white;
+}
+
+.form input [type="date"]::placeholder {
+    color: black;
+}
+
+.form input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    border-radius: 5px;
+}
+.form.active input[type=checkbox]{
+    width: 30%;
+    padding: 10px;
+    margin: 10px 0;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    border-radius: 5px;
+}
+.form input::placeholder {
+    color: #ddd;
+}
+
+.form button {
+    width: 90%;
+    padding: 10px;
+    background: #9b59b6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.form button:hover {
+    background: #8e44ad;
+}
+
+.hidden {
+    display: none;
+}
+
+.form select {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #ddd;
+    border-radius: 5px;
+}
+
+.form option {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    background: rgba(235, 190, 235, 0.1);
+    border: none;
+    color: black;
+    border-radius: 5px;
+}
+ 
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .right {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}

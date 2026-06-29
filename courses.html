@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/regular.min.css">
+    <title>courses</title>
+</head>
+<style>
+    body {
+        background-color: #fffff0;
+        padding-bottom: 50px;
+    }
+
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: bisque;
+        height: 60px;
+        width: 100%;
+        z-index: 1000;
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+        opacity: 0;
+        animation: slideDown 2s ease-out forwards;
+    }
+
+    @keyframes slideDown {
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    nav.scrolled {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        background-color: #ffebcd;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+    }
+
+    .logo img {
+        height: 50px;
+        width: 130px;
+        margin-right: 10px;
+    }
+
+    .logo p {
+        flex: 1;
+        font-size: 18px;
+        margin: 0;
+        text-align: center;
+    }
+
+    .heading {
+        margin-bottom: 100px;
+        
+    }
+
+    .heading h1 {
+        text-align: center;
+        margin-top: 80px ;
+        font-size: 2.5em;
+    }
+
+    .carousel-container {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .cards {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding: 20px 10px;
+    }
+
+    .card {
+        min-width: 300px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        animation: fadeIn 0.8s ease;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+    }
+
+    .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+    .card h3 {
+        margin-bottom: 5px;
+    }
+
+    .card p {
+        color: gray;
+        margin-bottom: 10px;
+    }
+
+    .card span {
+        font-size: 0.9em;
+        display: block;
+    }
+
+    .card button {
+        margin-top: 10px;
+        padding: 8px 15px;
+        border: none;
+        background: #333;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        z-index: 10;
+        font-size: 1.2em;
+        border-radius: 50%;
+    }
+
+    .nav-btn.left {
+        left: 10px;
+    }
+
+    .nav-btn.right {
+        right: 10px;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Hide scrollbar */
+    .cards::-webkit-scrollbar {
+        display: none;
+    }
+
+    .cards {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .back{
+       display: flex;
+       justify-content: end;
+       align-items: end;
+       margin-left: 900px;
+        right:20px;
+        background:transparent;
+        font-size:22px;
+        border:1px solid black;
+    }
+</style>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images/logo.jpg">
+                <p>PreroGative (Group of Computer Institute)</p>
+                 <button class="back" type="button" onclick="window.location.href ='admin.php';">Back</button>
+            </div>
+        </nav>
+    </header>
+    <div class="heading">
+        <h1>Courses</h1>
+        <div class="carousel-container">
+            <button class="nav-btn left" onclick="scrollLeft()">&#8249;</button>
+            <div class="cards" id="carousel-container">
+                <div class="card">
+                    <img src="images/blockchain.gif">
+                    <h3>Blockchain</h3>
+                    <p>code-pg111</p>
+                    <span>"Building Tomorrow, Block by Block," "Secure Your Tomorrow Today," and "Think Decentralized,
+                        Act
+                        United". </span>
+                    <button>view more</button>
+                </div>
+                <div class="card">
+                    <img src="images/webdev.gif">
+                    <h3>Web Development</h3>
+                    <p>code-pg122</p>
+                    <span>“Websites promote you 24/7: No employee will do that.” - Paul Cookson </span><br>
+                    <button>view more</button>
+                </div>
+                <div class="card">
+                    <img src="images/cyber.gif">
+                    <h3>Cyber Security</h3>
+                    <p>code-pg133</p>
+                    <span>“The Internet is the first thing that humanity has built that humanity doesn’t understand,
+                        the largest experiment in anarchy that we have ever had.” </span>
+                    <button>view more</button>
+                </div>
+                <div class="card">
+                    <img src="images/python.gif">
+                    <h3>Python</h3>
+                    <p>code-pg144</p>
+                    <span>
+                        Simple is better than complex. Complex is better than complicated. Flat is better than nested.
+                        Sparse is better than dense.</span>
+                    <button>view more</button>
+                </div>
+                <div class="card">
+                    <img src="images/java.gif">
+                    <h3>Advanced Java</h3>
+                    <p>code-pg155</p>
+                    <span>"Java: write once, run anywhere."</span><br>
+                    <button>view more</button>
+
+                </div>
+                <div class="card">
+                    <img src="images/basics.jpg">
+                    <h3>Basics</h3>
+                    <p>code-pg166</p>
+                    <span>"The digital revolution is far more significant than the invention of writing or even of
+                        printing."</span>
+                    <button>view more</button>
+                </div>
+                <div class="card">
+                    <img src="images/tally.jpg">
+                    <h3>Accounts(tally.)</h3>
+                    <p>code-pg177</p>
+                    <span>"The digital revolution is far more significant than the invention of writing or even of
+                        printing." </span>
+                    <button>view more</button>
+                </div>
+                <div class="card">
+                    <img src="images/graphic-designing.gif">
+                    <h3>Graphics Designing</h3>
+                    <p>code-pg188</p>
+                    <span>“Where you innovate, how you innovate, and what you innovate are design problems.”
+                    </span><br>
+                    <button>view more</button>
+                </div>
+                <div class="card">
+                    <img src="images/dm.gif">
+                    <h3>Digital Marketing</h3>
+                    <p>code-pg199</p>
+                    <span>“Content is not king, but a president elected by the votes of those whom it aims to rule.”
+                    </span><br>
+                    <button>view more</button>
+                </div>
+            </div>
+            <button class="nav-btn right" onclick="scrollRight()">&#8250;</button>
+        </div>
+    </div>
+</body>
+<script>
+  const carousel = document.getElementById('carousel-container');
+
+  function scrollLeft() {
+    carousel.scrollBy({ left: -200, behavior: 'smooth' });
+  }
+
+  function scrollRight() {
+    carousel.scrollBy({ left: 320, behavior: 'smooth' });
+  }
+</script>
+</html>
